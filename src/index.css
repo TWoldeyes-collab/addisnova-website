@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/* ──────────────────────────────────────────────────────────────
+   AddisNova design tokens
+   Exposed to Tailwind as utilities, e.g. bg-navy-900, text-gold,
+   font-display. Defined once here so every component stays clean.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Deep navy base + supporting shades */
+  --color-navy-950: #050f1d;
+  --color-navy-900: #071527;
+  --color-navy-800: #0b1d33;
+  --color-navy-700: #12294a;
+  --color-navy-600: #1c3a63;
+
+  /* Accents */
+  --color-royal: #2563eb;
+  --color-royal-bright: #3b82f6;
+  --color-cyan: #06b6d4;
+  --color-gold: #f59e0b;
+  --color-gold-bright: #fbbf24;
+
+  /* Surfaces + ink */
+  --color-paper: #f8fafc;
+  --color-ink: #334155;
+
+  /* Typography */
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Anchor targets clear the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Visible, accessible keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy-900);
+  }
+}
+
+@layer utilities {
+  /* Royal→cyan gradient text used on key headlines */
+  .text-gradient {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-royal-bright),
+      var(--color-cyan)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
